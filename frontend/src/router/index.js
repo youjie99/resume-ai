@@ -1,7 +1,12 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHashHistory, createWebHistory } from 'vue-router'
+
+const isGitHubPages = import.meta.env.VITE_DEPLOY_TARGET === 'github-pages'
+const isDemoMode = import.meta.env.VITE_DEMO_MODE === 'true'
 
 const router = createRouter({
-  history: createWebHistory(),
+  history: isGitHubPages
+    ? createWebHashHistory(import.meta.env.BASE_URL)
+    : createWebHistory(),
   routes: [
     {
       path: '/',
@@ -53,6 +58,7 @@ const router = createRouter({
 })
 
 router.beforeEach((to) => {
+  if (isDemoMode) return true
   if (to.meta.public && localStorage.getItem('token')) return '/'
   if (!to.meta.public && !localStorage.getItem('token')) return '/login'
 })

@@ -2,6 +2,10 @@
 
 ResumeAI 是一个面向求职者的企业级 AI 简历优化平台，融合 Vue3、Spring Boot、LangChain4j、Agent、RAG、Milvus 和 DeepSeek，为简历解析、岗位匹配、ATS 评分、内容优化和模拟面试提供一站式工作台。
 
+在线演示：[https://youjie99.github.io/resume-ai/](https://youjie99.github.io/resume-ai/)
+
+> GitHub Pages 为前端界面演示模式；简历解析、ATS 评分、RAG 和 AI 面试等真实能力需要连接已部署的 Spring Boot 后端。
+
 ## 项目能力
 
 - 简历上传与结构化解析
